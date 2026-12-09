@@ -34,7 +34,7 @@ All documented hook names use the `upsellbay_` prefix.
 | `upsellbay_offer_updated` | A validated offer is updated. | `(int $offer_id, array $offer): void` |
 | `upsellbay_offer_deleted` | An offer is deleted. | `(int $offer_id): void` |
 | `upsellbay_offer_rendered` | A storefront placement renders an offer. | `(int $offer_id, string $placement, array $offer, array $context): void` |
-| `upsellbay_offer_accepted` | A shopper accepts an offer through a public route. | `(int $offer_id, string $placement, array $result): void` |
+| `upsellbay_offer_accepted` | A shopper accepts an offer through a public route. For a checkout bump it fires once per offer until the shopper places an order, not on every toggle (1.0.4). | `(int $offer_id, string $placement, array $result): void` |
 | `upsellbay_offer_dismissed` | A shopper dismisses an offer for the current session. | `(int $offer_id, string $placement): void` |
 | `upsellbay_attribution_written` | Attribution data is written to a WooCommerce object. | `($item, array $meta, array $offer, string $placement): void` |
 | `upsellbay_follow_on_order_created` | A thank-you follow-on order is linked to its source data. | `($order, int $source_order_id, int $source_offer_id): void` |
